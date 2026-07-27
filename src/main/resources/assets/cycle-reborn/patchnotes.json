@@ -3,39 +3,14 @@
 		"version": "0.3.0-beta",
 		"date": "2026-07-27",
 		"changes": [
-			"BETA BUILD. Adaptation (the Mahoraga wheel) is disabled for this release while it's tuned: it can no longer be rolled, banked, or granted — not even through /cycle set adaptation.",
-			"Any save still holding Adaptation is automatically rerolled onto a random accessible power on login, so nobody keeps or inherits the wheel across the update.",
-			"The /cycle adaptation tuning commands and the wheel's internals remain in the build (dormant) for a future re-enable — no player-facing path leads to them."
-		]
-	},
-	{
-		"version": "0.2.4",
-		"date": "2026-07-20",
-		"changes": [
-			"ADAPTATION reworked into the true Mahoraga wheel. The old resist-after-N-hits model is gone — the wheel now HEALS you instead of shrugging blows off.",
-			"Mahoraga Wheel (passive): every wound is still sorted into melee, ranged, or magic (fire, blasts, and abilities merged). Each kind carries a healing fraction — every blow of a kind is mended by that kind's live fraction (e.g. 50% melee heals half of every melee blow). The fraction only climbs on a COUNTER: a hit off that kind's cooldown (1 / 2 / 2s) that also wins the adapt roll — melee +12.5%, ranged and magic +20% per counter, up to 100% (fully adapted mends the whole blow). A counter itself mends a flat 75% of that hit on top of teaching the body.",
-			"Multi-source counting: the wheel counts up to TWO kinds at once, or just one while some kind is already fully adapted. A new kind no longer overwrites your current adaptation on contact — it has to reach 100% on its own, and when it does the previous 100% kind is cancelled (only one kind is ever mended whole at a time).",
-			"Sword of Extermination (active, 15s cd): a forward cleave (~4 blocks) for 4 hearts. If the wheel is carrying any adaptation, the active consumes the strongest one for 7 hearts of TRUE damage (bypasses armor) and heaps +5s onto every struck opponent's own ability cooldown.",
-			"Vaporization Threshold (weakness): whether a hit lands as a counter is a roll — the bigger the blow the less likely, the lower your health the more likely. And a single blow past 4 hearts of a kind you haven't started adapting to hits x1.5, so you're easy to burst down before the wheel turns.",
-			"The Dharma Wheel spins on every counter — a 45 degree turn for melee, 90 degree for ranged and magic — the manifested turn if it's up, the demanifested-turn cameo if it has been put away. Each turn leaves the wheel permanently rotated at its new orientation (no snap-back), and a turn sound fires the instant the wheel begins to rotate (waiting out the cameo's flash-in when it's put away). The wheel's stray white outline (a glowing-potion-style effect) is gone.",
-			"The counter that FULLY adapts a kind is the final turn: it plays a louder final sound (at quarter volume) whose creak leads in for 1.51s, and the wheel's rotation and a celebratory particle burst are held back to land exactly on that 1.51s impact — the heal itself is immediate, only the flourish waits. Divergent Sila and the Untested Wheel resist/weakness are removed.",
-			"New /cycle adaptation tuning: heal <melee> <ranged> <magic>, counter <percent>, cooldown <melee> <ranged> <magic>, chance <base> <healthbonus> <damagepenalty>, vaporize <hearts> <multiplier>, sword <hearts> <truehearts> <cooldown> <enemypenalty> (bare /cycle adaptation shows the current values)."
+			"Beta build — an internal balance and stability pass. Existing saves carry over automatically."
 		]
 	},
 	{
 		"version": "0.2.3",
 		"date": "2026-07-19",
 		"changes": [
-			"RINNEGAN REMOVED — replaced by ADAPTATION, a Mahoraga-inspired archetype that is freely rollable (no admin gate). Existing rinnegan players migrate to it.",
-			"Adaptive Wheel (passive): every wound is sorted into melee, projectile, or magic (fire, blasts, and sorcery merged into one kind). Enough counted hits of one kind turns the wheel: that kind deals 60% less to you for 30s (refreshed by resisting it again). The turn is loud — sound and particles tell your foe to switch damage types.",
-			"Counting is gap-gated: after a hit counts, further hits of that kind within 2s are ignored. Counters decay: go 15s unhurt by a kind and its progress resets. The wheel holds at most 2 turnings — a third replaces the oldest.",
-			"Divergent Sila (active, 25s cd): a forward cleaving shockwave (~4.5 blocks, 7 dmg with 50% armor pierce plus a shove), instantly turns the wheel against the last kind that hurt you (no counting needed), and grants Regeneration II for 5s.",
-			"The Untested Wheel (weakness): kinds the wheel has not turned against hit you 20% harder, and death resets the wheel entirely — every life starts unadapted.",
-			"All Adaptation numbers are server-tunable live via /cycle adaptation: hits <melee> <projectile> <magic>, gap <seconds>, decay <seconds>, weakness <percent>, resist <percent> (bare /cycle adaptation shows the current values).",
-			"THE DHARMA WHEEL: Mahoraga's wheel now manifests over an Adaptation bearer's head — it whirls into being when you enter combat or hold any adaptation, idles with a slow bob, spins one hard revolution the moment the wheel turns against a damage kind, and swells to ten times its size for Divergent Sila before winding away out of combat. It is pure aura: no hitbox, no collision, no gameplay effect whatsoever.",
-			"The wheel is not hidden by invisibility — it is your aura, not your body — and every player who can see you sees it.",
-			"Shift + ability key puts the wheel away or calls it back (the choice sticks across relogs). A wheel that is put away still snaps into view for a single one-second turn whenever an adaptation lands, then vanishes again.",
-			"The wheel is no longer self-illuminated: it takes the light of wherever it is, so it goes dark with you instead of glowing in an unlit cave.",
+			"The Rinnegan archetype has been removed; affected players are rerolled onto another power.",
 			"/cycle event and the Rinnegan's Event Mode, Six Paths techniques, and synthesized sound set are gone."
 		]
 	},
