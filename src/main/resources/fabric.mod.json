@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "cycle-reborn",
+	"version": "${version}",
+	"name": "Cycle: Reborn",
+	"description": "A 12-life power cycle: thirteen archetypes of passive, ability, and weakness. Die, and the cycle turns.",
+	"authors": [
+		"kairoku"
+	],
+	"contact": {
+		"sources": "https://github.com/kairoku96"
+	},
+	"license": "MIT",
+	"icon": "assets/cycle-reborn/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"kairoku.cycle.CycleReborn"
+		],
+		"client": [
+			"kairoku.cycle.client.CycleRebornClient"
+		]
+	},
+	"mixins": [
+		"cycle-reborn.mixins.json",
+		{
+			"config": "cycle-reborn.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.2",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

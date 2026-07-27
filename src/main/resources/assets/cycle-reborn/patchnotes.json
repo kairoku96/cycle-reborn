@@ -1,0 +1,124 @@
+[
+	{
+		"version": "0.3.0-beta",
+		"date": "2026-07-27",
+		"changes": [
+			"BETA BUILD. Adaptation (the Mahoraga wheel) is disabled for this release while it's tuned: it can no longer be rolled, banked, or granted — not even through /cycle set adaptation.",
+			"Any save still holding Adaptation is automatically rerolled onto a random accessible power on login, so nobody keeps or inherits the wheel across the update.",
+			"The /cycle adaptation tuning commands and the wheel's internals remain in the build (dormant) for a future re-enable — no player-facing path leads to them."
+		]
+	},
+	{
+		"version": "0.2.4",
+		"date": "2026-07-20",
+		"changes": [
+			"ADAPTATION reworked into the true Mahoraga wheel. The old resist-after-N-hits model is gone — the wheel now HEALS you instead of shrugging blows off.",
+			"Mahoraga Wheel (passive): every wound is still sorted into melee, ranged, or magic (fire, blasts, and abilities merged). Each kind carries a healing fraction — every blow of a kind is mended by that kind's live fraction (e.g. 50% melee heals half of every melee blow). The fraction only climbs on a COUNTER: a hit off that kind's cooldown (1 / 2 / 2s) that also wins the adapt roll — melee +12.5%, ranged and magic +20% per counter, up to 100% (fully adapted mends the whole blow). A counter itself mends a flat 75% of that hit on top of teaching the body.",
+			"Multi-source counting: the wheel counts up to TWO kinds at once, or just one while some kind is already fully adapted. A new kind no longer overwrites your current adaptation on contact — it has to reach 100% on its own, and when it does the previous 100% kind is cancelled (only one kind is ever mended whole at a time).",
+			"Sword of Extermination (active, 15s cd): a forward cleave (~4 blocks) for 4 hearts. If the wheel is carrying any adaptation, the active consumes the strongest one for 7 hearts of TRUE damage (bypasses armor) and heaps +5s onto every struck opponent's own ability cooldown.",
+			"Vaporization Threshold (weakness): whether a hit lands as a counter is a roll — the bigger the blow the less likely, the lower your health the more likely. And a single blow past 4 hearts of a kind you haven't started adapting to hits x1.5, so you're easy to burst down before the wheel turns.",
+			"The Dharma Wheel spins on every counter — a 45 degree turn for melee, 90 degree for ranged and magic — the manifested turn if it's up, the demanifested-turn cameo if it has been put away. Each turn leaves the wheel permanently rotated at its new orientation (no snap-back), and a turn sound fires the instant the wheel begins to rotate (waiting out the cameo's flash-in when it's put away). The wheel's stray white outline (a glowing-potion-style effect) is gone.",
+			"The counter that FULLY adapts a kind is the final turn: it plays a louder final sound (at quarter volume) whose creak leads in for 1.51s, and the wheel's rotation and a celebratory particle burst are held back to land exactly on that 1.51s impact — the heal itself is immediate, only the flourish waits. Divergent Sila and the Untested Wheel resist/weakness are removed.",
+			"New /cycle adaptation tuning: heal <melee> <ranged> <magic>, counter <percent>, cooldown <melee> <ranged> <magic>, chance <base> <healthbonus> <damagepenalty>, vaporize <hearts> <multiplier>, sword <hearts> <truehearts> <cooldown> <enemypenalty> (bare /cycle adaptation shows the current values)."
+		]
+	},
+	{
+		"version": "0.2.3",
+		"date": "2026-07-19",
+		"changes": [
+			"RINNEGAN REMOVED — replaced by ADAPTATION, a Mahoraga-inspired archetype that is freely rollable (no admin gate). Existing rinnegan players migrate to it.",
+			"Adaptive Wheel (passive): every wound is sorted into melee, projectile, or magic (fire, blasts, and sorcery merged into one kind). Enough counted hits of one kind turns the wheel: that kind deals 60% less to you for 30s (refreshed by resisting it again). The turn is loud — sound and particles tell your foe to switch damage types.",
+			"Counting is gap-gated: after a hit counts, further hits of that kind within 2s are ignored. Counters decay: go 15s unhurt by a kind and its progress resets. The wheel holds at most 2 turnings — a third replaces the oldest.",
+			"Divergent Sila (active, 25s cd): a forward cleaving shockwave (~4.5 blocks, 7 dmg with 50% armor pierce plus a shove), instantly turns the wheel against the last kind that hurt you (no counting needed), and grants Regeneration II for 5s.",
+			"The Untested Wheel (weakness): kinds the wheel has not turned against hit you 20% harder, and death resets the wheel entirely — every life starts unadapted.",
+			"All Adaptation numbers are server-tunable live via /cycle adaptation: hits <melee> <projectile> <magic>, gap <seconds>, decay <seconds>, weakness <percent>, resist <percent> (bare /cycle adaptation shows the current values).",
+			"THE DHARMA WHEEL: Mahoraga's wheel now manifests over an Adaptation bearer's head — it whirls into being when you enter combat or hold any adaptation, idles with a slow bob, spins one hard revolution the moment the wheel turns against a damage kind, and swells to ten times its size for Divergent Sila before winding away out of combat. It is pure aura: no hitbox, no collision, no gameplay effect whatsoever.",
+			"The wheel is not hidden by invisibility — it is your aura, not your body — and every player who can see you sees it.",
+			"Shift + ability key puts the wheel away or calls it back (the choice sticks across relogs). A wheel that is put away still snaps into view for a single one-second turn whenever an adaptation lands, then vanishes again.",
+			"The wheel is no longer self-illuminated: it takes the light of wherever it is, so it goes dark with you instead of glowing in an unlit cave.",
+			"/cycle event and the Rinnegan's Event Mode, Six Paths techniques, and synthesized sound set are gone."
+		]
+	},
+	{
+		"version": "0.2.2",
+		"date": "2026-07-19",
+		"changes": [
+			"Void: Wisp Form flight now belongs to the smoke alone — the moment a reveal materializes your body (attacking, being hit, or touching the world), you lose flight and drop until the darkness takes you back.",
+			"Blaze: contact sear chance cut to 10% (was 40%).",
+			"Transcendence: the automatic barrage from one dodge now deals at most 4 total damage (2 hearts) across all its hits — once the budget is spent, the flurry ends early."
+		]
+	},
+	{
+		"version": "0.2.1",
+		"date": "2026-07-18",
+		"changes": [
+			"Rinnegan sound overhaul: every technique now has its own anime-style sound — the Shinra Tensei slam, Banshō inhale, Chibaku dread-pulse and earth-tear rumble, the eye's ring when cycling Paths, soul rip wail, receiver shing, statue groan, summoning taiko, rocket scream, and the King of Hell's choir. The three Deva techniques also have voiceline slots (sounds/rinnegan/voice_*.ogg — drop in your own clips).",
+			"Shinra Tensei is now a visible pressure sphere — a custom-rendered expanding semi-transparent wavefront, in both modes. In Event Mode it is the village-ender: the sphere expands to 60 blocks over ~3.5 seconds, throwing everything the front touches and flattening the entire area into a 110-block-wide bowl of ruin, with rolling blasts riding the front.",
+			"Chibaku Tensei reworked: the gravity core tears real chunks out of the ground — you watch them float up in a spiral and accrete into a solid meteor. Normal mode: ~30 seconds of gathering, then the meteor hangs 15 seconds with everything pinned to it and crumbles away.",
+			"Chibaku Tensei (Event Mode): the land is stripped two chunks a tick — a 30-block meteor slams together in just 15 seconds, then comes down. Impact: a huge blast wave, the vanilla explosion roar layered under the cataclysm sound, and a 110-block-wide crater chewed open in expanding shells.",
+			"Event Mode scaling across the other Paths: Banshō pulls everyone within 24 blocks, Asura rockets hit harder with bigger blasts, the Naraka ring reaches 12 blocks, the Demonic Statue stands taller (4x) with a 12-block shockwave, and the Animal Path calls larger packs."
+		]
+	},
+	{
+		"version": "0.2.0",
+		"date": "2026-07-17",
+		"changes": [
+			"NEW POWER — Rinnegan (admin-only, replaces Binding Exchange; /cycle set rinnegan): the Six Paths, cycled with sneak + ability key. The ability key works the current Path; holding it and pressing 1/2/3 picks a numbered technique (the hotbar never switches).",
+			"Deva Path — 1 Shinra Tensei repels everything nearby; 2 Banshō Ten'in drags your target to you; 3 Chibaku Tensei raises a gravity core that seals nearby creatures inside a floating sphere of debris.",
+			"Preta Path — hold the ability key to devour projectiles and ability attacks, restoring hunger and extinguishing yourself.",
+			"Animal Path — summon a powerful beast pack (charger, hounds, or winged pair) that fights for you for 30s.",
+			"Asura Path — living weaponry: heavy melee damage for 15s plus 3 explosive rockets fired with the ability key.",
+			"Human Path — soul rip: heavy true damage and the target's health and power revealed.",
+			"Naraka Path — 1: the King of Hell's ring rapidly mends you and nearby allies; 2: restores a life to whoever fell in the last 2 minutes.",
+			"Outer Path — 1: black chakra receivers pin an enemy in place; 2: the Demonic Statue (a towering construct) slowly advances and devastates everything nearby.",
+			"Rinnegan passives: immune to blindness, reveals invisible creatures nearby, blows ignore raised shields, ender pearls never hurt you, iron golems stay neutral unless provoked.",
+			"God's Burden: every technique puts all Paths on one shared cooldown and stacks a creeping slowness (one stack fades per 30s).",
+			"Event Mode (/cycle event on|off|flight): same techniques, cranked numbers — terrain-tearing Shinra Tensei, mass pull, massive meteor, near-total absorption, stronger summons, unlimited rockets and revives, permanent statue, quartered cooldowns, optional flight.",
+			"Binding Exchange removed; existing binding players migrate to the Rinnegan."
+		]
+	},
+	{
+		"version": "0.1.8",
+		"date": "2026-07-17",
+		"changes": [
+			"Storm: static discharge no longer reflects damage — the 10% half-second lock stays.",
+			"Storm: Lightning Call strikes the moment the 1s charge completes (0.75s impact delay removed).",
+			"Blaze: contact sear unchanged (attackers still catch fire), but no reflected damage; Inferno Blast cooldown 15s (was 12s).",
+			"Ice: icicle range cut to ~40 blocks (was 75); freeze now takes hold the instant the spear lands.",
+			"Void: Wisp Form no longer grants regeneration or resistance while smoke; being hit as a wisp reveals you for 5s (was 3s).",
+			"Void: Domain radius 12 (was 15); the wall now blocks sunlight completely — inside starts at light 0, and carried light reads 8 levels dimmer (a level-13 light sees as 5).",
+			"Rifter: tag-strike Blindness and Slowness last 3s (was 2s); Rift Walk cooldown 15s (was 20s).",
+			"Transcendence: passive dodge 60% (was 75%); active lasts 15s (was 20s); barrage weapon damage capped at 1.5 hearts per strike; you can no longer trigger your own autododge (and barrage) by hurting yourself.",
+			"Prowler: lunge damage 4 (was 6); spear recharge 20s (was 16s); Echo Marks are now private — each prowler builds, sees, and spends only their own marks, and the victim no longer glows."
+		]
+	},
+	{
+		"version": "0.1.7",
+		"date": "2026-07-17",
+		"changes": [
+			"Void: Domain no longer grants invisibility inside the sphere.",
+			"Void: bright light (13+) thins the blackout — opacity now scales down as light level rises.",
+			"Wisp Form: taking a hit or attacking reveals you for 3s (was 1.5s); breaking/placing/using blocks reveals you for 2s.",
+			"Prowler: landing a hit mid-dash now applies Rupture; kinetic spear deals +1 true damage.",
+			"Blaze rework: swing slow now only while wet (rain counts); standing in fire/lava grants Strength + Regeneration; melee hits sear on contact; ability cooldown 12s (was 8s); rocket-jump fall damage grace added.",
+			"Healer: circle radius 5 blocks (was 2), heals self 1 heart/s and others at half rate; overheal converts to 2 absorption hearts; Regeneration II below 3 hearts.",
+			"Windrider: +25% damage against airborne targets.",
+			"Ice: freeze duration now 3s.",
+			"Blood Hunter: anemic weakness now +25% damage taken (was +15%).",
+			"Speedster: wall crash now applies Slowness II.",
+			"Transcendence: passive dodges only trigger against attacks from your front cone."
+		]
+	},
+	{
+		"version": "0.1.6",
+		"date": "2026-07-16",
+		"changes": [
+			"Undying Skull is now wearable with diamond-helmet stats and enchantability; dying while wearing it secretly consumes the skull instead of a life.",
+			"Storm: new static-discharge passive with 7% / 25% proc chances.",
+			"Void: new Domain active — 15-block sphere that traps entities inside, cast only while grounded, 30s cooldown.",
+			"Void: new Wisp Form passive — in light below 4 your body turns to smoke: no hitbox, flight, attacking reveals you for 1.5s.",
+			"Transcendence: active cooldown now 30s; passive dodges no longer have a cooldown.",
+			"Prowler: dash is now a fixed 7-block track with a dead stop, piercing through everything in the path with no knockback; spear burst reaches 5 blocks and no longer explodes."
+		]
+	}
+]

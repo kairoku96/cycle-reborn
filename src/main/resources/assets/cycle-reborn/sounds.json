@@ -1,0 +1,22 @@
+{
+  "wheel_turn": {
+    "category": "player",
+    "subtitle": "subtitles.cycle-reborn.wheel_turn",
+    "sounds": [
+      {
+        "name": "cycle-reborn:wheel_turn",
+        "stream": false
+      }
+    ]
+  },
+  "wheel_turn_final": {
+    "category": "player",
+    "subtitle": "subtitles.cycle-reborn.wheel_turn_final",
+    "sounds": [
+      {
+        "name": "cycle-reborn:wheel_turn_final",
+        "stream": false
+      }
+    ]
+  }
+}

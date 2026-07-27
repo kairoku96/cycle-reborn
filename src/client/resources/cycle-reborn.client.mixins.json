@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"package": "kairoku.cycle.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ChatLiftMixin",
+		"HeavyWeaponJumpMixin",
+		"HeavyWeaponTurnMixin",
+		"UltraInstinctDodgeMixin",
+		"VoidNameTagMixin",
+		"WispBodyHideMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}
